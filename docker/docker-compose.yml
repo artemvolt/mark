@@ -1,0 +1,11 @@
+version: "2.0"
+
+services:
+  app:
+    container_name: mark_app
+    image: node:20-alpine
+    ports:
+      - "5173:5173"
+    volumes:
+      - "./../:/var/www"
+    tty: true
