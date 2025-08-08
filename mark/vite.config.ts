@@ -10,6 +10,12 @@ import ElementPlus from 'unplugin-element-plus/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  optimizeDeps: {
+    include: ['element-plus']
+  },
+  ssr: {
+    noExternal: ['element-plus']
+  },
   plugins: [
     vue(),
     vueDevTools(),
@@ -32,6 +38,9 @@ export default defineConfig({
   },
   build: {
     minify: false,
+    commonjsOptions: {
+      transformMixedEsModules: true,
+    },
   },
   css: {
     preprocessorOptions: {
