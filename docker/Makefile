@@ -1,6 +1,6 @@
 stop:
-	docker-compose -p mark_app up -d --build
+	docker-compose -p mark_app stop
 
 start:
-	docker-compose -p mark_app up -d
+	docker-compose -p mark_app start
 
