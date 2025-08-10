@@ -6,6 +6,7 @@ services:
     image: node:20-alpine
     ports:
       - "5173:5173"
+      - "4173:4173"
     volumes:
       - "./../:/var/www"
     tty: true
