@@ -30,4 +30,7 @@ export default defineConfig({
     script: 'async',
     formatting: 'minify'
   },
+  ssr: {
+    noExternal: ['element-plus'],
+  },
 })
