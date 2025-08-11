@@ -4,8 +4,7 @@ import App from './App.vue'
 
 export const createApp = ViteSSG(
     App,
-    {},
-    ({ app, router, initialState }) => {
+    ({ app}) => {
         app.use(ElementPlus);
     },
 );

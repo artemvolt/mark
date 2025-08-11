@@ -10,22 +10,16 @@ import ElementPlus from 'unplugin-element-plus/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  optimizeDeps: {
-    include: ['element-plus']
-  },
-  ssr: {
-    noExternal: ['element-plus']
-  },
   plugins: [
     vue(),
     vueDevTools(),
+    ElementPlus(),
     AutoImport({
-      resolvers: [ElementPlusResolver({ssr: true})],
+      resolvers: [ElementPlusResolver()],
     }),
     Components({
-      resolvers: [ElementPlusResolver({ssr: true})],
+      resolvers: [ElementPlusResolver()],
     }),
-    ElementPlus(),
   ],
   resolve: {
     alias: {
@@ -35,16 +29,5 @@ export default defineConfig({
   ssgOptions: {
     script: 'async',
     formatting: 'minify'
-  },
-  build: {
-    minify: false,
-    commonjsOptions: {
-      transformMixedEsModules: true,
-    },
-  },
-  css: {
-    preprocessorOptions: {
-      scss: { api: 'modern-compiler' },
-    }
   },
 })
